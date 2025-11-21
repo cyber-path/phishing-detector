@@ -1,0 +1,16 @@
+phishing-detector/
+├─ app.py
+├─ model_training.py
+├─ features.py
+├─ requirements.txt
+├─ README.md
+├─ data/
+│  └─ phishing_dataset.csv
+├─ models/
+│  └─ rf_model.pkl
+├─ templates/
+│  ├─ base.html
+│  ├─ index.html
+│  └─ result.html
+└─ static/
+   └─ style.css

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section mb-5">
+  <div class="hero-content text-center">
+    <div class="hero-icon mb-3">
+      <i class="bi bi-shield-lock-fill"></i>
+    </div>
+    <h1 class="hero-title">Detect Phishing URLs</h1>
+    <p class="hero-subtitle">AI-powered protection with artistic precision</p>
+    <div class="hero-accent"></div>
+  </div>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card artist-card shadow-lg">
+      <div class="card-body">
+        <h3 class="card-title mb-3">
+          <span class="title-accent"></span>
+          Check a URL
+        </h3>
+        <p class="text-muted mb-4">Enter any URL and our ML model will analyze it for phishing indicators</p>
+        {% if error %}
+          <div class="alert alert-danger alert-artistic">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ error }}
+          </div>
+        {% endif %}
+        <form method="POST" action="/" class="artist-form">
+          <div class="mb-4">
+            <label for="url_input" class="form-label fw-bold">URL to Analyze</label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text"><i class="bi bi-link-45deg"></i></span>
+              <input type="text" class="form-control" id="url_input" name="url_input"
+                     placeholder="https://example.com/login" required>
+            </div>
+            <div class="form-text">Include http:// or https://</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-artistic">
+            <i class="bi bi-search me-2"></i>Analyze URL
+          </button>
+          <div class="mt-4 pt-3 border-top border-secondary">
+            <p class="small mb-3 example-label"><i class="bi bi-lightning-fill me-1"></i>Quick Test Examples:</p>
+            <div class="examples-container">
+              <div class="example-item example-safe">
+                <span class="example-badge">✓ Safe</span>
+                <button type="submit" onclick="document.getElementById('url_input').value='https://example.com/welcome'" class="btn btn-sm btn-example-safe">https://example.com/welcome</button>
+              </div>
+              <div class="example-item example-safe">
+                <span class="example-badge">✓ Safe</span>
+                <button type="submit" onclick="document.getElementById('url_input').value='https://google.com/search'" class="btn btn-sm btn-example-safe">https://google.com/search</button>
+              </div>
+              <div class="example-item example-danger">
+                <span class="example-badge">⚠ Suspicious</span>
+                <button type="submit" onclick="document.getElementById('url_input').value='http://192.168.0.1/login'" class="btn btn-sm btn-example-danger">http://192.168.0.1/login</button>
+              </div>
+              <div class="example-item example-danger">
+                <span class="example-badge">⚠ Suspicious</span>
+                <button type="submit" onclick="document.getElementById('url_input').value='http://bit.ly/paypal-update'" class="btn btn-sm btn-example-danger">http://bit.ly/paypal-update</button>
+              </div>
+              <div class="example-item example-danger">
+                <span class="example-badge">⚠ Suspicious</span>
+                <button type="submit" onclick="document.getElementById('url_input').value='http://secure-login@phishing.com'" class="btn btn-sm btn-example-danger">http://secure-login@phishing.com</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

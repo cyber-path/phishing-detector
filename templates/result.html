@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <!-- Result Banner -->
+    <div class="result-banner-section mb-4">
+      {% if label == 'Phishing' %}
+        <div class="alert alert-danger result-alert result-phishing" role="alert">
+          <i class="bi bi-shield-exclamation result-icon"></i>
+          <div>
+            <h4 class="alert-heading mb-1">Phishing Detected!</h4>
+            <p class="mb-0">This URL shows indicators of a phishing attack</p>
+          </div>
+        </div>
+      {% else %}
+        <div class="alert alert-success result-alert result-safe" role="alert">
+          <i class="bi bi-shield-check result-icon"></i>
+          <div>
+            <h4 class="alert-heading mb-1">URL Appears Safe</h4>
+            <p class="mb-0">No major phishing indicators detected</p>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- URL Card -->
+    <div class="card artist-card shadow-lg mb-4">
+      <div class="card-body">
+        <h5 class="card-title mb-3">
+          <i class="bi bi-link-45deg me-2"></i>Analyzed URL
+        </h5>
+        <div class="url-display">
+          <code class="url-code">{{ url }}</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Card -->
+    <div class="card artist-card shadow-lg mb-4">
+      <div class="card-body">
+        <h5 class="card-title mb-4">
+          <i class="bi bi-clipboard-data me-2"></i>Extracted Features
+        </h5>
+        <div class="features-grid">
+          {% for name in order %}
+          <div class="feature-item">
+            <div class="feature-label">{{ name.replace('_',' ').title() }}</div>
+            <div class="feature-value">{{ feats[name] }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="d-flex justify-content-between">
+      <a href="/" class="btn btn-outline-light btn-lg">
+        <i class="bi bi-arrow-left me-2"></i>Check Another URL
+      </a>
+      <a href="/data" class="btn btn-outline-secondary">
+        <i class="bi bi-database me-2"></i>View Dataset
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
